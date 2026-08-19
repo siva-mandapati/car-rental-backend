@@ -25,6 +25,9 @@ public class User {
     private String password;
     private String phone;
     private Role role;
+
+    private String resetTokenHash;
+    private LocalDateTime resetTokenExpiresAt;
     
     @CreatedDate
     private LocalDateTime createdAt;

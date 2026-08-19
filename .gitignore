@@ -3,7 +3,7 @@ target/
 *.jar
 *.war
 .env
-application.properties
+application-local.properties
 .idea/
 *.iml
 .mvn/
