@@ -11,6 +11,8 @@ import java.nio.charset.StandardCharsets;
 @Configuration
 public class JwtConfig {
 
+    private static final int MIN_SECRET_LENGTH = 32;
+
     @Value("${jwt.secret}")
     private String jwtSecret;
 
@@ -19,7 +21,14 @@ public class JwtConfig {
 
     @Bean
     public SecretKey jwtSecretKey() {
-        return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        byte[] keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < MIN_SECRET_LENGTH) {
+            throw new IllegalStateException(
+                    "jwt.secret must be at least " + MIN_SECRET_LENGTH + " characters (256 bits) for HS256, "
+                            + "but the configured value is " + keyBytes.length + ". "
+                            + "Set a longer JWT_SECRET environment variable or jwt.secret property.");
+        }
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
     public long getJwtExpiration() {
